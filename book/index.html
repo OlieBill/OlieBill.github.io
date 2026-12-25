@@ -35,7 +35,8 @@ section{margin-top:56px}
 .grid img{height:auto}
 .films{display:grid;gap:26px}
 .films .f{position:relative;display:block;aspect-ratio:16/9;background:#111;overflow:hidden}
-.films iframe,.films .f img{height:100%;object-fit:cover}
+.films video{display:block;width:100%}
+.films iframe,.films video,.films .f img{height:100%;object-fit:cover}
 .yt{width:100%;border:0;padding:0;cursor:pointer}
 .play{position:absolute;left:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92)}
 .play:after{content:"";position:absolute;left:26px;top:20px;border-left:19px solid #1a1a1a;border-top:12px solid transparent;border-bottom:12px solid transparent}
@@ -88,7 +89,7 @@ dialog::backdrop{background:rgba(10,10,10,.92)}
 <section id="videos"><h2>Videos</h2><div class="films">
 <div><a class="f" href="https://www.instagram.com/storiesparfums/reel/DguC8fNBsA7/" target="_blank" rel="noopener" aria-label="Watch the Stories Parfums campaign on Instagram"><img src="stories-film.jpg" alt="" loading="lazy"><i class="play"></i></a><h3>Stories Parfums</h3><p>Perfume campaign, on Instagram</p></div>
 <div><button class="f yt" type="button" data-v="Rpsld0Qsnos" data-s="2" aria-label="Play the Federópticos commercial"><img src="federopticos.jpg" alt="William Kearns for Federópticos" loading="lazy"><i class="play"></i></button><h3>Federópticos</h3><p>Eyewear, TV commercial, Spain</p></div>
-<div><div class="f"><iframe src="https://www.youtube-nocookie.com/embed/QBZa5hkYgSk?rel=0" title="Introduction" allow="fullscreen; encrypted-media; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><h3>Introduction</h3><p>In English</p></div>
+<div><div class="f"><video src="introduction.mp4" poster="introduction.jpg" controls playsinline preload="none" title="William Kearns, introduction"></video></div><h3>Introduction</h3><p>Pont des Arts, Paris</p></div>
 </div></section>
 <section class="two">
 <div><h2>Recent work</h2><ul class="list">
