@@ -8,7 +8,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="William Kearns">
 <meta property="og:description" content="Model and commercial actor. Book, videos, digitals and contact.">
-<meta property="og:image" content="https://oliebill.github.io/book/stories.jpg">
+<meta property="og:image" content="https://oliebill.github.io/book/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://oliebill.github.io/book/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,6 +36,7 @@ section{margin-top:56px}
 .films{display:grid;gap:26px}
 .films .f{position:relative;display:block;aspect-ratio:16/9;background:#111;overflow:hidden}
 .films iframe,.films .f img{height:100%;object-fit:cover}
+.yt{width:100%;border:0;padding:0;cursor:pointer}
 .play{position:absolute;left:14px;bottom:14px;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92)}
 .play:after{content:"";position:absolute;left:26px;top:20px;border-left:19px solid #1a1a1a;border-top:12px solid transparent;border-bottom:12px solid transparent}
 .films h3,.dig p{font-size:15px;font-weight:500;margin-top:10px}
@@ -75,8 +78,8 @@ dialog::backdrop{background:rgba(10,10,10,.92)}
 <button style="--m:calc((100% - 8px)*0.49991);--d:calc((100% - 24px)*0.33315);--o:11"><img src="purple.jpg" width="1056" height="1480" alt="Purple sweater"></button>
 </div></section>
 <section id="videos"><h2>Videos</h2><div class="films">
-<div><a class="f" href="https://www.instagram.com/storiesparfums/reel/DguC8fNBsA7/" target="_blank" rel="noopener" aria-label="Watch the Stories Parfums campaign on Instagram"><img src="stories.jpg" alt="" loading="lazy"><i class="play"></i></a><h3>Stories Parfums</h3><p>Perfume campaign, on Instagram</p></div>
-<div><div class="f"><iframe src="https://www.youtube-nocookie.com/embed/8zQR5NYUbBg?rel=0" title="Federópticos" allow="fullscreen; encrypted-media; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><h3>Federópticos</h3><p>Eyewear, TV commercial, Spain</p></div>
+<div><a class="f" href="https://www.instagram.com/storiesparfums/reel/DguC8fNBsA7/" target="_blank" rel="noopener" aria-label="Watch the Stories Parfums campaign on Instagram"><img src="stories-film.jpg" alt="" loading="lazy"><i class="play"></i></a><h3>Stories Parfums</h3><p>Perfume campaign, on Instagram</p></div>
+<div><button class="f yt" type="button" data-v="Rpsld0Qsnos" data-s="2" aria-label="Play the Federópticos commercial"><img src="federopticos.jpg" alt="William Kearns for Federópticos" loading="lazy"><i class="play"></i></button><h3>Federópticos</h3><p>Eyewear, TV commercial, Spain</p></div>
 <div><div class="f"><iframe src="https://www.youtube-nocookie.com/embed/QBZa5hkYgSk?rel=0" title="Introduction" allow="fullscreen; encrypted-media; picture-in-picture" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div><h3>Introduction</h3><p>In English</p></div>
 </div></section>
 <section class="two">
@@ -99,6 +102,7 @@ dialog::backdrop{background:rgba(10,10,10,.92)}
 const d=document.getElementById('d'),i=d.querySelector('img');
 document.querySelectorAll('.grid button').forEach(b=>b.onclick=()=>{const s=b.querySelector('img');i.src=s.src;i.alt=s.alt;d.showModal()});
 d.onclick=()=>d.close();
+document.querySelectorAll('.yt').forEach(b=>b.onclick=()=>{const w=document.createElement('div');w.className='f';w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.v+'?rel=0&autoplay=1&start='+b.dataset.s+'" title="Federópticos" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';b.replaceWith(w)});
 </script>
 </body>
 </html>
