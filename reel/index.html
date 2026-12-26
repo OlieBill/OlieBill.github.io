@@ -11,10 +11,10 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,Helvetica,Arial,sans-serif;color:#f3f1ec;background:#111;line-height:1.5;-webkit-font-smoothing:antialiased}
-main{max-width:1100px;margin:0 auto;padding:32px 20px 56px}
-h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,9vw,56px);line-height:1.05;white-space:nowrap}
-.role{color:#aaa;font-size:15px;margin:6px 0 22px}
-#stage{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+main{max-width:min(1100px,max(560px,calc((100vh - 215px)*16/9 + 40px)));margin:0 auto;padding:22px 20px 48px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,9vw,48px);line-height:1.05;white-space:nowrap}
+.role{color:#aaa;font-size:15px;margin:4px 0 16px}
+#stage{cursor:pointer;position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
 #stage .p{position:absolute;inset:0;opacity:0;pointer-events:none}
 #stage .p.on{opacity:1}
 #stage iframe{width:100%;height:100%;border:0;display:block}
@@ -55,6 +55,7 @@ function state(p,st){if(st==1&&p.hold){p.y.pauseVideo();p.y.seekTo(S[p.i][1],tru
 function show(i){cur=i;if(i==S.length-1)fade(1900);const p=pl[i%N];p.y.setPlaybackRate(S[i][4]||1);p.y.playVideo();pl.forEach(q=>q.d.classList.toggle('on',q==p));cap.textContent=S[i][3];if(i>=1){const o=pl[(i-1)%N];o.y.pauseVideo();prep(i-1+N)}}
 function end(){run=false;pl[cur%N].y.pauseVideo();cur=-1;cap.textContent='Commercial reel';go.disabled=true;go.textContent='Loading';for(let i=0;i<N;i++)prep(i);const w=setInterval(()=>{if(pl.every(p=>p.ok)){clearInterval(w);pl.forEach((q,k)=>q.d.classList.toggle('on',k==0));go.disabled=false;go.textContent='Play again'}},200)}
 go.onclick=()=>{if(run)return;run=true;M.currentTime=0;M.volume=V;M.play().catch(()=>{});go.disabled=true;go.textContent='Playing';show(0)};
+stage.onclick=()=>go.click();
 setInterval(()=>{if(!run)return;const p=pl[cur%N],s=S[cur];if(p.y.getCurrentTime()>=s[2]&&p.y.getCurrentTime()<s[2]+3){if(cur+1>=S.length)return end();const n=pl[(cur+1)%N];if(n.i==cur+1&&n.ok)show(cur+1);else p.y.pauseVideo()}},40);
 const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t);
 </script>
