@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>William Kearns, commercial reel</title>
-<meta name="description" content="Model and commercial actor. Commercial reel.">
-<link rel="preconnect" href="https://www.youtube.com">
+<title>William Kearns, showreel 2026</title>
+<meta name="description" content="Model and commercial actor. Showreel 2026.">
+<meta property="og:title" content="William Kearns, showreel 2026">
+<meta property="og:description" content="Model and commercial actor">
+<meta property="og:image" content="https://oliebill.github.io/reel/poster.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -14,10 +16,7 @@ body{font-family:Inter,Helvetica,Arial,sans-serif;color:#f3f1ec;background:#111;
 main{max-width:min(1100px,max(560px,calc((100vh - 215px)*16/9 + 40px)));margin:0 auto;padding:22px 20px 48px}
 h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(34px,9vw,48px);line-height:1.05;white-space:nowrap}
 .role{color:#aaa;font-size:15px;margin:4px 0 16px}
-#stage{cursor:pointer;position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
-#stage .p{position:absolute;inset:0;opacity:0;pointer-events:none}
-#stage .p.on{opacity:1}
-#stage iframe{width:100%;height:100%;border:0;display:block}
+video{display:block;width:100%;aspect-ratio:16/9;background:#000;cursor:pointer}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
 #cap{font-size:17px;font-weight:500;white-space:nowrap}
 #go{font:500 15px Inter,Arial,sans-serif;color:#111;background:#f3f1ec;border:0;padding:12px 20px;cursor:pointer;white-space:nowrap}
@@ -30,34 +29,17 @@ a{color:inherit;text-decoration:none;border-bottom:1px solid #666}
 <main>
 <h1>William Kearns</h1>
 <p class="role">Model and commercial actor</p>
-<div id="stage"></div>
-<div class="bar"><span id="cap" aria-live="polite">Commercial reel</span><button id="go" type="button" disabled>Loading</button></div>
+<video id="v" src="showreel.mp4" poster="poster.jpg" preload="metadata" playsinline></video>
+<div class="bar"><span id="cap">Showreel 2026</span><button id="go" type="button">Play</button></div>
 <p class="contact"><a href="https://oliebill.github.io/book/">Book</a><br><a href="mailto:wbkearns@icloud.com">wbkearns@icloud.com</a></p>
 </main>
 <script>
-// chaque plan : video, debut, fin, marque, vitesse (1 si absente)
-const F='Rpsld0Qsnos',O='TtqIGbJmkmI',L='sVgCA8dUT7c',G='I-qbXDm7VeU',T='er9J3shycbg',P='sXo_2BHnDmw';
-const S=[[T,81.9,83.5,'Turkish Airlines'],[T,28,28.9,'Turkish Airlines'],[T,38,39.05,'Turkish Airlines'],[T,50.8,51.95,'Turkish Airlines'],[T,133.3,134.45,'Turkish Airlines'],[T,137.15,139.8,'Turkish Airlines'],[T,187.6,189.2,'Turkish Airlines'],
-[F,1.5,4.5,'Federópticos'],[F,14.2,17,'Federópticos'],
-[L,1.7,3,'Ponant',.75],[L,10,11.15,'Ponant',.75],[O,17.9,18.8,'Ponant',.5],[O,26.2,28.2,'Ponant'],
-[G,0,1,'Atlasglobal',.5],[G,57.5,59,'Atlasglobal'],
-[P,1.55,2.9,'Perrier',.5],[P,22,23.8,'Perrier',.75],[P,29.9,30.9,'Perrier',.5]];
-const N=3,pl=[],stage=document.getElementById('stage'),cap=document.getElementById('cap'),go=document.getElementById('go');
-let cur=-1,run=false,ready=0;
-// musique : Latin Lovers, Ahjay Stelino (Mixkit)
-const M=new Audio('https://assets.mixkit.co/music/39/39.mp3'),V=.5;M.preload='auto';
-function fade(ms){const t0=performance.now(),w=setInterval(()=>{const k=1-(performance.now()-t0)/ms;if(k<=0||!run){clearInterval(w);M.pause();M.volume=V}else M.volume=V*k},40)}
-for(let k=0;k<N;k++){const d=document.createElement('div');d.className='p';d.innerHTML='<div id="y'+k+'"></div>';stage.append(d);pl.push({d})}
-window.onYouTubeIframeAPIReady=()=>pl.forEach((p,k)=>{p.y=new YT.Player('y'+k,{width:'100%',height:'100%',playerVars:{controls:0,rel:0,playsinline:1,disablekb:1,iv_load_policy:3,origin:location.origin},events:{onReady:()=>{p.y.mute();if(++ready==N){for(let i=0;i<N;i++)prep(i);const w=setInterval(()=>{if(pl.every(p=>p.ok)){clearInterval(w);pl[0].d.classList.add('on');go.disabled=false;go.textContent='Play'}},200)}},onStateChange:e=>state(p,e.data)}})});
-// prepare un plan a l'avance : charge, se place, se met en pause
-function prep(i){if(i>=S.length)return;const p=pl[i%N],s=S[i];p.i=i;p.ok=false;p.hold=true;p.y.mute();p.y.loadVideoById({videoId:s[0],startSeconds:s[1]})}
-function state(p,st){if(st==1&&p.hold){p.y.pauseVideo();p.y.seekTo(S[p.i][1],true);p.hold=false;p.ok=true}}
-function show(i){cur=i;if(i==S.length-1)fade(1900);const p=pl[i%N];p.y.setPlaybackRate(S[i][4]||1);p.y.playVideo();pl.forEach(q=>q.d.classList.toggle('on',q==p));cap.textContent=S[i][3];if(i>=1){const o=pl[(i-1)%N];o.y.pauseVideo();prep(i-1+N)}}
-function end(){run=false;pl[cur%N].y.pauseVideo();cur=-1;cap.textContent='Commercial reel';go.disabled=true;go.textContent='Loading';for(let i=0;i<N;i++)prep(i);const w=setInterval(()=>{if(pl.every(p=>p.ok)){clearInterval(w);pl.forEach((q,k)=>q.d.classList.toggle('on',k==0));go.disabled=false;go.textContent='Play again'}},200)}
-go.onclick=()=>{if(run)return;run=true;M.currentTime=0;M.volume=V;M.play().catch(()=>{});go.disabled=true;go.textContent='Playing';show(0)};
-stage.onclick=()=>go.click();
-setInterval(()=>{if(!run)return;const p=pl[cur%N],s=S[cur];if(p.y.getCurrentTime()>=s[2]&&p.y.getCurrentTime()<s[2]+3){if(cur+1>=S.length)return end();const n=pl[(cur+1)%N];if(n.i==cur+1&&n.ok)show(cur+1);else p.y.pauseVideo()}},40);
-const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.append(t);
+const v=document.getElementById('v'),go=document.getElementById('go');
+const t=()=>v.paused?v.play():v.pause();
+go.onclick=t;v.onclick=t;
+v.onplay=()=>go.textContent='Pause';
+v.onpause=()=>go.textContent='Play';
+v.onended=()=>{v.load();go.textContent='Play'};
 </script>
 </body>
 </html>
